@@ -24,6 +24,22 @@ module.exports = defineConfig({
     {
       resolve: "./src/modules/contact",
     },
+
+    {
+  resolve: "@medusajs/medusa/file",
+  options: {
+    providers: [
+      {
+        resolve: "@medusajs/file-local",
+        id: "local",
+        options: {
+          upload_dir: "static",
+          backend_url: "https://noelhouse-production.up.railway.app/static",
+        },
+      },
+    ],
+  },
+}
   ],
 
 })
