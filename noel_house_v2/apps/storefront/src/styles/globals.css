@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sumana:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Bebas+Neue&family=Fredoka:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fredoka:wght@700&family=Titan+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Titan+One&display=swap');
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+@font-face {
+  font-family: 'Shadows Into Light';
+  src: url('/fonts/ShadowsIntoLight-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Playwrite';
+  src: url('/fonts/AmaticSC-Regular.ttf') format('truetype'); 
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Playwrite';
+  src: url('/fonts/DelaGothicOne-Regular.ttf') format('truetype'); 
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Playwrite';
+  src: url('/fonts/Comfortaa-Regular.ttf') format('truetype'); 
+  font-weight: 400;
+  font-style: normal;
+}
+
+@layer utilities {
+  /* Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  input:focus ~ label,
+  input:not(:placeholder-shown) ~ label {
+    @apply -translate-y-2 text-xsmall-regular;
+  }
+
+  input:focus ~ label {
+    @apply left-0;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    border: 1px solid #212121;
+    -webkit-text-fill-color: #212121;
+    -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  .content-container {
+    @apply max-w-[1440px] w-full mx-auto px-6;
+  }
+
+  .contrast-btn {
+    @apply px-4 py-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-200 ease-in;
+  }
+
+  .text-xsmall-regular {
+    @apply text-[10px] leading-4 font-normal;
+  }
+
+  .text-small-regular {
+    @apply text-xs leading-5 font-normal;
+  }
+
+  .text-small-semi {
+    @apply text-xs leading-5 font-semibold;
+  }
+
+  .text-base-regular {
+    @apply text-sm leading-6 font-normal;
+  }
+
+  .text-base-semi {
+    @apply text-sm leading-6 font-semibold;
+  }
+
+  .text-large-regular {
+    @apply text-base leading-6 font-normal;
+  }
+
+  .text-large-semi {
+    @apply text-base leading-6 font-semibold;
+  }
+
+  .text-xl-regular {
+    @apply text-2xl leading-[36px] font-normal;
+  }
+
+  .text-xl-semi {
+    @apply text-2xl leading-[36px] font-semibold;
+  }
+
+  .text-2xl-regular {
+    @apply text-[30px] leading-[48px] font-normal;
+  }
+
+  .text-2xl-semi {
+    @apply text-[30px] leading-[48px] font-semibold;
+  }
+
+  .text-3xl-regular {
+    @apply text-[32px] leading-[44px] font-normal;
+  }
+
+  .text-3xl-semi {
+    @apply text-[32px] leading-[44px] font-semibold;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
+/* ==========================================
+   HIỆU ỨNG TUYẾT RƠI DÀY & ĐA TẦNG (HERO)
+   ========================================== */
+
+@keyframes snowSlow {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) translateX(30px) rotate(180deg);
+    opacity: 0.15;
+  }
+}
+
+@keyframes snowMedium {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) translateX(-35px) rotate(360deg);
+    opacity: 0.25;
+  }
+}
+
+@keyframes snowFast {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(105vh) translateX(45px) rotate(-180deg);
+    opacity: 0.1;
+  }
+}
+
+.animate-snow-slow {
+  animation: snowSlow 10s linear infinite;
+}
+
+.animate-snow-medium {
+  animation: snowMedium 6.5s linear infinite;
+}
+
+.animate-snow-fast {
+  animation: snowFast 4.5s linear infinite;
+}
+
+.font-swash {
+  font-family: var(--font-playfair), 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-feature-settings: "swsh" 1, "dlig" 1, "liga" 1;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}
+
+/* ==========================================
+   VIỀN TOÀN SITE -> ĐEN
+   ==========================================
+   @medusajs/ui lấy viền từ 2 biến CSS: --border-base (xám nhạt) và
+   --border-interactive (xanh dương). Ghi đè ngay ở :root nên MỌI class
+   `border-ui-border-*` + viền mặc định (border/border-b không ghi màu, ví dụ
+   đường kẻ giữa các dòng trong bảng cart/order) đều thành đen, không phải sửa
+   từng component. */
+
+:root {
+  --border-base: rgb(17 17 17);
+  --border-interactive: rgb(17 17 17);
+}
+
+/* Các viền xám hard-code bằng class Tailwind (không dùng biến ở trên) */
+.border-gray-200,
+.border-gray-300 {
+  border-color: #111111;
+}
+
+.divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #111111;
+}
+
+/* ==========================================
+   CHỐNG TRÀN NGANG (dải trắng mép phải)
+   ==========================================
+   Lưu ý: KHÔNG dùng max-width: 100vw ở đây.
+   100vw = bề rộng viewport TÍNH CẢ thanh cuộn dọc, nên body/html
+   luôn rộng hơn vùng nhìn thấy vài px -> xuất hiện dải trắng bên phải.
+
+   Ngoài ra `overflow-x: hidden` trên cả html lẫn body biến chúng
+   thành scroll container (overflow-y tự đổi thành auto), làm
+   ScrollTrigger/GSAP pin hoạt động sai. `overflow-x: clip` chặn tràn
+   ngang mà không tạo scroll container. */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow-x: hidden; /* fallback cho trình duyệt cũ */
+}
+
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* ==========================================
+   TƯƠNG PHẢN CHỮ TRÊN NỀN BE #EBD5B8
+   ==========================================
+   Các token xám của @medusajs/ui (fg-subtle #6b7280, fg-muted #9ca3af) được
+   thiết kế cho nền trắng. Trên nền be chúng chỉ còn ~3:1 nên chữ sản phẩm,
+   giá, nhãn phụ bị nhạt. Đổi sang tông xám ấm, đậm hơn (giữ nguyên thứ bậc
+   thị giác: subtle đậm hơn muted). */
+
+.text-ui-fg-subtle {
+  color: #4b463c;
+}
+
+.text-ui-fg-muted {
+  color: #5b554b;
+}
+
+/* ==========================================
+   CARD SẢN PHẨM (lưới All products, search, collections)
+   ==========================================
+   Ảnh + tên + giá nằm chung một khối kem bo góc, có viền và đổ bóng nhẹ để
+   tách khỏi nền be đậm; hover thì nhấc lên và bóng đậm hơn. */
+
+.product-card {
+  @apply overflow-hidden rounded-2xl border border-[#111111]/20 bg-[#EFE9DC] shadow-[0_10px_24px_-16px_rgba(15,46,36,0.45)] transition-all duration-300;
+}
+
+.product-card:hover {
+  @apply -translate-y-1 shadow-[0_18px_36px_-16px_rgba(15,46,36,0.5)];
+}
+
+/* ==========================================
+   VIỀN Ô NHẬP LIỆU TRANG CHECKOUT
+   ==========================================
+   Nền các ô vẫn trong suốt (nằm trên nền be), chỉ đổi viền từ xám nhạt sang
+   đen để thấy rõ ranh giới ô. Chỉ áp dụng bên trong `.checkout-fields`, không
+   đụng form của trang khác. */
+
+.checkout-fields input:not([type="checkbox"]):not([type="radio"]),
+.checkout-fields textarea,
+.checkout-fields select {
+  background-color: transparent;
+  border-color: #111111;
+}
+
+/* Khung bọc của NativeSelect (Country / State) — giữ trong suốt, viền đen */
+.checkout-fields div:has(> select) {
+  background-color: transparent;
+  border-color: #111111;
+}
+
+/* ==========================================
+   MINI CART (dropdown ở header) — chữ đen tuyệt đối
+   ==========================================
+   Trước đây màu chữ trong panel phụ thuộc vào màu thừa hưởng từ wrapper icon
+   giỏ hàng trên header (từng bị ép vàng bằng `[&_*]`), nên có lúc hiện vàng,
+   có lúc đen. Khoá cứng màu chữ để mọi lần render đều giống nhau. */
+
+.mini-cart,
+.mini-cart *:not(button, button *) {
+  color: #111111;
+}
+
+/* Nút xanh thông trong panel giữ chữ kem (đã có !text-... trong JSX) */
