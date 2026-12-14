@@ -85,7 +85,7 @@ Run from the repo root unless noted. Turbo skips missing apps automatically.
 
 ```bash
 <pm> run dev                # all apps
-<pm> run backend:dev        # backend only (http://localhost:9000, admin at /app)
+<pm> run backend:dev        # backend only (http://https://noelhouse-production.up.railway.app, admin at /app)
 <pm> run storefront:dev     # storefront only (http://localhost:8000)
 ```
 
