@@ -31,9 +31,18 @@ export async function generateMetadata(props: {
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
 
   return {
-    title: "Medusa Next.js Starter Template",
+    title: "Noelhouse - Trang trí Giáng sinh",
     description:
-      "A performant frontend ecommerce starter template with Next.js 16 and Medusa.",
+      "Cây thông, vòng nguyệt quế và phụ kiện trang trí Giáng sinh cao cấp cho ngôi nhà của bạn.",
+    openGraph: {
+      title: "Noelhouse - Trang trí Giáng sinh",
+      description:
+        "Cây thông, vòng nguyệt quế và phụ kiện trang trí Giáng sinh cao cấp cho ngôi nhà của bạn.",
+      url: `${origin}/${countryCode}`,
+      siteName: "Noelhouse",
+      type: "website",
+      locale: "vi_VN",
+    },
     alternates: {
       canonical: `${origin}/${countryCode}`,
       languages: {
