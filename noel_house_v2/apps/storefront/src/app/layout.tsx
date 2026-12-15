@@ -21,13 +21,43 @@ const greatVibes = Great_Vibes({
   display: "swap",
 })
 
+const siteTitle = "Noelhouse - Trang trí Giáng sinh"
+const siteDescription =
+  "Cây thông, vòng nguyệt quế và phụ kiện trang trí Giáng sinh cao cấp cho ngôi nhà của bạn."
+
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
+  title: {
+    default: siteTitle,
+    template: "%s | Noelhouse",
+  },
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    siteName: "Noelhouse",
+    type: "website",
+    locale: "vi_VN",
+    images: [
+      {
+        url: "/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Noelhouse",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/images/og-image.jpg"],
+  },
 }
 
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-mode="light" className={playfair.variable}>
+    <html lang="vi" data-mode="light" className={playfair.variable}>
       <head>
         <link rel="ucp" href="/.well-known/ucp" />
       </head>
